@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Calculation Result</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(
+        135deg,
+        #0f172a,
+        #1e293b,
+        #312e81,
+        #581c87
+    );
+}
+
+.card{
+    width:500px;
+    padding:35px;
+
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+
+    border-radius:25px;
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    box-shadow:0 8px 30px rgba(0,0,0,0.4);
+
+    color:white;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.title h1{
+    font-size:32px;
+}
+
+.result-box{
+    text-align:center;
+
+    padding:20px;
+    margin-bottom:25px;
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,0.08);
+}
+
+.result{
+    font-size:40px;
+    font-weight:bold;
+    color:#22c55e;
+}
+
+.operation{
+    margin-top:10px;
+    color:#cbd5e1;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:6px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+
+    border:none;
+    outline:none;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,0.12);
+
+    color:white;
+    font-size:16px;
+}
+
+.operations{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+
+    margin-top:20px;
+}
+
+button{
+    padding:14px;
+
+    border:none;
+    border-radius:12px;
+
+    font-weight:bold;
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+.add{
+    background:#22c55e;
+    color:white;
+}
+
+.sub{
+    background:#ef4444;
+    color:white;
+}
+
+.mul{
+    background:#f59e0b;
+    color:white;
+}
+
+.div{
+    background:#3b82f6;
+    color:white;
+}
+
+.home-btn{
+    display:block;
+    text-align:center;
+
+    margin-top:20px;
+    padding:12px;
+
+    text-decoration:none;
+    color:white;
+
+    border-radius:12px;
+
+    background:#8b5cf6;
+}
+
+.home-btn:hover{
+    opacity:0.9;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="title">
+        <h1>✨ Calculation Result</h1>
+    </div>
+
+    <div class="result-box">
+        <div class="result" th:text="${result}"></div>
+
+        <div class="operation">
+            Operation:
+            <span th:text="${operation}"></span>
+        </div>
+    </div>
+
+    <form action="/calculate" method="POST">
+
+        <div class="input-group">
+            <label>Number 1</label>
+            <input type="number"
+                   name="num1"
+                   th:value="${num1}"
+                   required>
+        </div>
+
+        <div class="input-group">
+            <label>Number 2</label>
+            <input type="number"
+                   name="num2"
+                   th:value="${num2}"
+                   required>
+        </div>
+
+        <div class="operations">
+
+            <button class="add"
+                    type="submit"
+                    name="operation"
+                    value="add">
+                ➕ Add
+            </button>
+
+            <button class="sub"
+                    type="submit"
+                    name="operation"
+                    value="subtract">
+                ➖ Subtract
+            </button>
+
+            <button class="mul"
+                    type="submit"
+                    name="operation"
+                    value="multiply">
+                ✖ Multiply
+            </button>
+
+            <button class="div"
+                    type="submit"
+                    name="operation"
+                    value="divide">
+                ➗ Divide
+            </button>
+
+        </div>
+
+    </form>
+
+    <a href="/" class="home-btn">
+        🏠 Back To Calculator
+    </a>
+
+</div>
+
+</body>
+</html>
